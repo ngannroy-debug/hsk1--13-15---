@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新HSK1 第13—15课单元测试 · 在线测试</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="logo">HSK 1</span>
+      <span>
+        <strong>第13—15课单元测试</strong>
+        <small>《新HSK1教程》· HSK 3.0 一级</small>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#sec-listening">听力</a>
+      <a href="#sec-speaking">口语</a>
+      <a href="#sec-reading">阅读</a>
+      <a href="#sec-writing">写作</a>
+    </nav>
+    <div class="top-actions">
+      <span class="chip-mini" id="progress-text">已答 0 / 52</span>
+      <button class="btn sm ghost" id="btn-reset">重做</button>
+      <button class="btn sm" id="btn-key">答案</button>
+      <button class="btn sm primary" id="btn-submit">交卷</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="eyebrow">LISTENING · SPEAKING · READING · WRITING</div>
+    <h1>第13—15课<br>单元测试</h1>
+    <p class="lead">《新HSK1教程》（3.0）第一级诊断性测试。听力、口语、阅读、写作四个部分各 100 分，合计 400 分。</p>
+    <div class="hero-meta">
+      <span class="chip">总分 400</span>
+      <span class="chip">听力 100</span>
+      <span class="chip">口语 100</span>
+      <span class="chip">阅读 100</span>
+      <span class="chip">写作 100</span>
+      <span class="chip">约 88 分钟</span>
+    </div>
+    <div class="hero-author">
+      <span>作者：向小园</span>
+      <span class="sep">·</span>
+      <span>学号：202316360078</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#sec-listening">开始做题</a>
+      <button class="btn ghost" data-open-key>先看答案</button>
+      <button class="btn ghost" id="btn-submit-hero">直接交卷</button>
+    </div>
+  </section>
+
+  <main>
+    <!-- 听力 -->
+    <section id="sec-listening" class="exam-section">
+      <div class="section-head">
+        <span class="idx">一</span>
+        <h2>听力测试</h2>
+        <span class="pts">100 分 · 20 题</span>
+        <button class="btn sm ghost" id="btn-playall" style="margin-left:10px">▶ 连续播放整卷</button>
+        <div class="desc">听句子判断对错、听句子选图、听四段话配伍、听对话选答、听留言完成笔记。录音每题读两遍。</div>
+      </div>
+      <div id="listening-body"></div>
+      <div class="result-banner" id="result-banner"></div>
+    </section>
+
+    <!-- 口语 -->
+    <section id="sec-speaking" class="exam-section">
+      <div class="section-head">
+        <span class="idx">二</span>
+        <h2>口语测试</h2>
+        <span class="pts">100 分 · 约 10 分钟</span>
+        <div class="desc">朗读 30 分、问答 30 分、成段表达 40 分。用题卡开口说，不需要在这里输入。</div>
+      </div>
+      <div id="speaking-body"></div>
+    </section>
+
+    <!-- 阅读 -->
+    <section id="sec-reading" class="exam-section">
+      <div class="section-head">
+        <span class="idx">三</span>
+        <h2>阅读测试</h2>
+        <span class="pts">100 分 · 37 题</span>
+        <div class="desc">选择题、判断题、排序题、配伍题、完形填空、翻译题。客观题交卷后自动判分。</div>
+      </div>
+      <div id="reading-body"></div>
+    </section>
+
+    <!-- 写作 -->
+    <section id="sec-writing" class="exam-section">
+      <div class="section-head">
+        <span class="idx">四</span>
+        <h2>写作测试</h2>
+        <span class="pts">100 分 · 1 题</span>
+        <div class="desc">写一段话，介绍你国家的一种食物或菜，不少于 5 句话。</div>
+      </div>
+      <div id="writing-body"></div>
+    </section>
+
+    <footer class="site-footer">
+      《新HSK1教程》第13—15课单元测试 <span class="dot">·</span>
+      听力 / 口语 / 阅读 / 写作 <span class="dot">·</span>
+      录音为 AI 语音合成，仅供练习使用<br>
+      <span class="footer-author">作者：向小园　学号：202316360078</span>
+    </footer>
+  </main>
+
+  <!-- 答案抽屉 -->
+  <div class="drawer-mask" id="drawer-mask"></div>
+  <aside class="drawer" id="key-drawer" aria-label="参考答案">
+    <div class="drawer-header">
+      <h3>参考答案</h3>
+      <button class="btn sm ghost close" type="button">关闭</button>
+    </div>
+    <div class="drawer-body"></div>
+  </aside>
+
+  <!-- 交卷结果 -->
+  <div class="modal" id="result-modal">
+    <div class="panel"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
