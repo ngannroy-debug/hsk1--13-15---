@@ -513,9 +513,20 @@ input.blank-inline.wrong { border-bottom-color: var(--red); background: var(--re
 }
 
 
+/* 开考前信息填写 */
+body.locked { overflow: hidden; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 13.5px; color: var(--ink-2); }
+.field input {
+  width: 100%; padding: 12px 14px; border: 1.5px solid var(--line-2); border-radius: 12px;
+  font-size: 16px; font-family: inherit; background: #fff; color: var(--ink);
+}
+.field input:focus { outline: none; border-color: var(--green-2); box-shadow: 0 0 0 3px rgba(44, 110, 73, .12); }
+.start-err { min-height: 20px; color: var(--red); font-size: 13px; margin-bottom: 6px; }
+
 </style>
 </head>
-<body>
+<body class="locked">
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
 
   <header class="topbar">
@@ -532,6 +543,7 @@ input.blank-inline.wrong { border-bottom-color: var(--red); background: var(--re
       <a href="#sec-writing">写作</a>
     </nav>
     <div class="top-actions">
+      <span class="chip-mini" id="who-text"></span>
       <span class="chip-mini" id="progress-text">已答 0 / 59</span>
       <button class="btn sm ghost" id="btn-reset">重做</button>
       <button class="btn sm primary" id="btn-submit">交卷</button>
@@ -615,6 +627,26 @@ input.blank-inline.wrong { border-bottom-color: var(--red); background: var(--re
     </div>
     <div class="drawer-body"></div>
   </aside>
+
+  <!-- 开考前：填写姓名、班级 -->
+  <div class="modal show" id="start-modal">
+    <div class="panel">
+      <h3>开始答题</h3>
+      <div class="sub">请先填写姓名和班级，填好后点击“开始答题”。</div>
+      <div class="field">
+        <label for="start-name">姓名</label>
+        <input id="start-name" type="text" maxlength="20" placeholder="请输入你的姓名" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="start-cls">班级</label>
+        <input id="start-cls" type="text" maxlength="20" placeholder="请输入你的班级" autocomplete="off">
+      </div>
+      <div class="start-err" id="start-err"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="start-go">开始答题</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 交卷结果 -->
   <div class="modal" id="result-modal">
@@ -905,7 +937,7 @@ const DATA = {
 (function () {
   "use strict";
 
-  const state = { answers: {}, submitted: false };
+  const state = { answers: {}, submitted: false, who: { name: "", cls: "" } };
   const audioEl = new Audio();
   let currentBtn = null;
 
@@ -1337,6 +1369,7 @@ const DATA = {
     const total = L.score + R.score + W.score;
     $("#result-modal .panel").innerHTML = `
       <h3>交卷完成</h3>
+      <div class="sub"><b>${esc(state.who.name)}</b>　${esc(state.who.cls)}</div>
       <div class="sub">听力、阅读、排序、写字已经自动判分；翻译、情景写作、看图写话请按试卷标准人工评分。</div>
       <div class="score-rows">
         <div class="score-row"><span class="name">听力测试</span><span class="val">${L.score}<small> / ${L.max}</small></span></div>
@@ -1345,7 +1378,8 @@ const DATA = {
       </div>
       <div class="score-total"><span class="t">自动判分合计</span><span class="n">${total}<small> / 225</small></span></div>
       <div class="note">听力答对 ${L.right}/${L.total} 题；阅读答对 ${R.right}/${R.total} 题；写作客观题（排序、写字）答对 ${W.right}/${W.total} 题。<br>
-      人工评分部分：翻译 21 分、情景写作 30 分、看图写话 24 分，共 75 分；笔试合计 300 分。</div>
+      人工评分部分：翻译 21 分、情景写作 30 分、看图写话 24 分，共 75 分；笔试合计 300 分。<br>
+      请把这一页截图发给老师。</div>
       <div class="actions">
         <button class="btn ghost" data-close-modal>继续看卷</button>
         <button class="btn primary" data-open-key>查看答案</button>
@@ -1461,12 +1495,41 @@ const DATA = {
   /* 测试钩子（不影响页面） */
   window.__TEST__ = { state, scoreListening, scoreReading, scoreWriting, itemCorrect, redraw, ALL, openResult };
 
+
+  /* ---------- 开考前：填写姓名、班级 ---------- */
+  function startGate() {
+    const modal = $("#start-modal");
+    if (!modal) return;
+    const nameEl = $("#start-name"), clsEl = $("#start-cls");
+    const err = $("#start-err"), go = $("#start-go");
+    const tryStart = () => {
+      const n = (nameEl.value || "").trim(), c = (clsEl.value || "").trim();
+      if (!n || !c) {
+        err.textContent = "请先填写姓名和班级。";
+        (!n ? nameEl : clsEl).focus();
+        return;
+      }
+      state.who.name = n;
+      state.who.cls = c;
+      const wt = $("#who-text");
+      if (wt) wt.textContent = n + " · " + c;
+      err.textContent = "";
+      modal.classList.remove("show");
+      document.body.classList.remove("locked");
+    };
+    go && go.addEventListener("click", tryStart);
+    nameEl && nameEl.addEventListener("keydown", (e) => { if (e.key === "Enter") clsEl.focus(); });
+    clsEl && clsEl.addEventListener("keydown", (e) => { if (e.key === "Enter") tryStart(); });
+    nameEl && nameEl.focus();
+  }
+
   /* ---------- 启动 ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     bindAudio();
     $("#key-drawer .drawer-body").innerHTML = renderKey();
     redraw();
     bindGlobal();
+    startGate();
     updateProgress();
   });
 })();
